@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DENISIO Hub" />
+  <title>DENISIO · Мобильный Хаб</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --porcelain: #F4F1EC;
+      --card: #F5EFE4;
+      --paper: #FAF7F2;
+      --espresso: #181715;
+      --muted: #4A443E;
+      --soft: #7B7268;
+      --bordeaux: #181715;
+      --bordeaux-deep: #181715;
+      --brass: #B08E57;
+      --line: rgba(110, 96, 84, 0.22);
+      --ok: #285943;
+      --ok-bg: rgba(40, 89, 67, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--porcelain);
+      color: var(--espresso);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 12px 13px 102px;
+    }
+    .m-header {
+      background: linear-gradient(135deg, var(--bordeaux-deep), var(--bordeaux));
+      color: #F5EFE4;
+      border-radius: 22px;
+      padding: 17px 16px 15px;
+      margin-bottom: 13px;
+      border: 1px solid rgba(176, 142, 87, 0.45);
+      box-shadow: 0 12px 28px rgba(24, 23, 21, 0.2);
+    }
+    .m-brand {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Unbounded', sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.05em;
+      color: #EAD6B3;
+      margin-bottom: 9px;
+    }
+    .m-greet {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.18;
+      text-transform: uppercase;
+    }
+    .m-greet span { color: #E5B87B; }
+    .m-sub {
+      font-size: 12.5px;
+      color: rgba(255,253,249,0.86);
+      margin-top: 8px;
+      line-height: 1.42;
+    }
+    .m-sync-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(217, 56, 30, 0.14);
+      border: 1px solid rgba(217, 56, 30, 0.35);
+      font-size: 10.5px;
+      color: #F4DFB9;
+      font-weight: 600;
+    }
+    .kpi-2x2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 9px;
+      margin-bottom: 13px;
+    }
+    .m-kpi {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px 13px;
+      min-width: 0;
+    }
+    .m-kpi.acc {
+      background: var(--bordeaux-deep);
+      color: #F5EFE4;
+      border-color: rgba(176,142,87,0.45);
+    }
+    .m-kpi-lbl { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--soft); }
+    .m-kpi.acc .m-kpi-lbl { color: #E5CCA1; }
+    .m-kpi-val { font-family: 'Unbounded', sans-serif; font-size: 19px; font-weight: 800; margin: 5px 0 4px; }
+    .m-kpi-dlt { font-size: 10.5px; font-weight: 600; color: var(--ok); }
+    .m-kpi.acc .m-kpi-dlt { color: #F4DFB9; }
+
+    .m-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 15px 14px;
+      margin-bottom: 13px;
+      box-shadow: 0 8px 22px rgba(28,26,24,0.04);
+      min-width: 0;
+    }
+    .m-sec-title {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+    .m-sec-sub { font-size: 11.5px; color: var(--soft); margin-bottom: 11px; line-height: 1.35; }
+
+    .m-slot {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+      margin-bottom: 8px;
+      min-width: 0;
+    }
+    .m-slot-btn {
+      border: none;
+      padding: 8px 11px;
+      border-radius: 999px;
+      font-family: 'Unbounded', sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .m-slot-btn.ready { background: var(--ok-bg); color: var(--ok); border: 1px solid rgba(40,89,67,0.3); }
+    .m-slot-btn.posted { background: var(--bordeaux); color: #F5EFE4; }
+
+    .h-scroll {
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      padding-bottom: 5px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .h-scroll::-webkit-scrollbar { display: none; }
+    .m-reel {
+      width: 132px;
+      flex-shrink: 0;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+    }
+    .m-reel-img {
+      height: 182px;
+      background: #181715;
+      position: relative;
+    }
+    .m-reel-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .m-reel-ov {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 18px 8px 8px;
+      background: linear-gradient(180deg, transparent, rgba(20,6,9,0.94));
+      color: #F5EFE4;
+    }
+    .m-reel-v { font-family: 'Unbounded', sans-serif; font-size: 11px; font-weight: 800; }
+    .m-reel-s { font-size: 9.5px; color: rgba(255,253,249,0.82); margin-top: 1px; }
+
+    .m-pkg {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--bordeaux);
+      border-radius: 15px;
+      padding: 12px;
+      margin-bottom: 11px;
+    }
+    .m-pkg.comp { border-left-color: var(--ok); }
+    .m-yl-box {
+      background: rgba(176,142,87,0.12);
+      border: 1px dashed rgba(176,142,87,0.75);
+      border-radius: 11px;
+      padding: 10px;
+      margin-top: 8px;
+    }
+    .m-btn-gold {
+      width: 100%;
+      margin-top: 8px;
+      background: linear-gradient(135deg, var(--brass), #D2B27A);
+      color: var(--bordeaux-deep);
+      border: none;
+      padding: 10px;
+      border-radius: 999px;
+      font-family: 'Unbounded', sans-serif;
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .m-btn-bord {
+      background: var(--bordeaux);
+      color: #F5EFE4;
+      border: none;
+      padding: 9px 13px;
+      border-radius: 999px;
+      font-family: 'Unbounded', sans-serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .m-input {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #F5EFE4;
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      font-family: inherit;
+      margin-bottom: 7px;
+      color: var(--espresso);
+    }
+    .m-guide-thumb {
+      width: 100%;
+      height: 128px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    /* FIXED BOTTOM THUMB BAR */
+    .bottom-nav {
+      position: fixed;
+      left: 8px;
+      right: 8px;
+      bottom: max(10px, env(safe-area-inset-bottom));
+      max-width: 444px;
+      margin: 0 auto;
+      background: rgba(24, 23, 21, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(176, 142, 87, 0.52);
+      border-radius: 999px;
+      padding: 5px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 3px;
+      z-index: 99;
+      box-shadow: 0 12px 30px rgba(20, 6, 9, 0.35);
+    }
+    .b-tab {
+      background: transparent;
+      border: none;
+      color: rgba(255,253,249,0.74);
+      padding: 9px 2px;
+      border-radius: 999px;
+      font-family: 'Unbounded', sans-serif;
+      font-size: 8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .b-tab.active {
+      background: linear-gradient(135deg, var(--brass), #D8B982);
+      color: var(--bordeaux-deep);
+    }
+    .m-pane { display: none; }
+    .m-pane.active { display: block; }
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bordeaux-deep);
+      color: #F4DFB9;
+      border: 1px solid var(--brass);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      z-index: 200;
+      display: none;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.3);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="toast" id="mToast">Скопировано!</div>
+
+  <div class="app-shell">
+    <header class="m-header">
+      <div class="m-brand">
+        <span>✦ DENISIO STUDIO</span>
+        <span id="mUpd">LIVE</span>
+      </div>
+      <div class="m-greet" id="mGreet">ДОБРОЕ УТРО, <span>СТАША</span></div>
+      <div class="m-sub" id="mHeroSub"></div>
+      <div class="m-sync-badge">✦ Автообновление 3 раза в день: 09:30 · 15:00 · 21:00</div>
+    </header>
+
+    <!-- PANE 1: TODAY -->
+    <main id="mp-today" class="m-pane active">
+      <div class="kpi-2x2" id="mKpis"></div>
+
+      <section class="m-card">
+        <div class="m-sec-title">Сегодня в плане</div>
+        <div class="m-sec-sub">Нажмите кнопку справа, чтобы отметить «✓ Выложено»</div>
+        <div id="mTodaySlots"></div>
+      </section>
+
+      <section class="m-card">
+        <div class="m-sec-title">Мои Reels по просмотрам</div>
+        <div class="m-sec-sub" id="mMainSub">Основная лента</div>
+        <div class="h-scroll" id="mMainReels"></div>
+      </section>
+
+      <section class="m-card">
+        <div class="m-sec-title">Мои Пробные Reels</div>
+        <div class="m-sec-sub">Trial Reels на холодную аудиторию</div>
+        <div id="mTrialReels"></div>
+      </section>
+
+      <section class="m-card">
+        <div class="m-sec-title">Залёты конкурентов</div>
+        <div class="m-sec-sub">До 5,66 млн просмотров по нашей теме</div>
+        <div class="h-scroll" id="mCompReels"></div>
+      </section>
+
+      <section class="m-card">
+        <div class="m-sec-title">Быстрые ссылки</div>
+        <div class="m-sec-sub">Папка на выкладку и каналы</div>
+        <div id="mQuickLinks"></div>
+      </section>
+
+      <section class="m-card">
+        <div class="m-sec-title">Наши гайды, скиллы и промпты</div>
+        <div class="m-sec-sub">Витрина всех материалов на первой странице (без отдельной вкладки)</div>
+        <div id="mGuidesList"></div>
+      </section>
+
+      <section class="m-card">
+        <div class="m-sec-title">Журнал Рашид · Штаб DENISIOа</div>
+        <div class="m-sec-sub">Компактная лента задач команды</div>
+        <div id="mPolinaLog" style="max-height:190px;overflow-y:auto;padding-right:3px"></div>
+      </section>
+    </main>
+
+    <!-- PANE 2: PLANNING & 6-LINK PACKAGES -->
+    <section id="mp-planning" class="m-pane">
+      <div class="m-card">
+        <div class="m-sec-title">1 · Выкладка в IG и TG</div>
+        <div class="m-sec-sub">Нажмите строку, когда выложили</div>
+        <div id="mPubList"></div>
+      </div>
+
+      <div class="m-card">
+        <div class="m-sec-title">2 · Подготовка и съёмка</div>
+        <div class="m-sec-sub">Текущие задачи продакшна</div>
+        <div id="mPrepList"></div>
+      </div>
+
+      <div class="m-card">
+        <div class="m-sec-title">Комплекты 6 звеньев + SEO</div>
+        <div class="m-sec-sub">В каждом комплекте готовы слова на видео за жёлтую линию в 1 тап</div>
+        <div id="mPackages"></div>
+      </div>
+    </section>
+
+    <!-- PANE 3: WEEK -->
+    <section id="mp-week" class="m-pane">
+      <div class="m-card">
+        <div class="m-sec-title">Реальный план 15 - 21.12</div>
+        <div class="m-sec-sub">Нажмите статус слота, чтобы переключить «✓ Выложено»</div>
+        <div id="mWeekList"></div>
+      </div>
+    </section>
+
+    <!-- PANE 4: HOOKS -->
+    <section id="mp-hooks" class="m-pane">
+      <div class="m-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+          <div>
+            <div class="m-sec-title">Хуки и петли</div>
+            <div class="m-sec-sub" style="margin-bottom:0">Разборы залётов + Ваши находки</div>
+          </div>
+          <button class="m-btn-bord" onclick="document.getElementById('mHookForm').style.display = document.getElementById('mHookForm').style.display === 'none' ? 'block' : 'none'">+ Свой хук</button>
+        </div>
+        <div id="mHookForm" style="display:none;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px">
+          <input class="m-input" id="mhAuthor" placeholder="Автор / ссылка (напр. @avelina_muzafarova)" />
+          <input class="m-input" id="mhHook" placeholder="Хук первых 2 секунд" />
+          <input class="m-input" id="mhLoop" placeholder="Петля и почему досматривают" />
+          <input class="m-input" id="mhFormula" placeholder="Формула под наш блог" />
+          <button class="m-btn-gold" onclick="addMobHook()">Сохранить в библиотеку</button>
+        </div>
+        <div id="mHooksList"></div>
+      </div>
+    </section>
+
+    <!-- PANE 5: IN WORK (TG CHANNEL + LIVE TG/IG COMMENTS + FUNNELS) -->
+    <section id="mp-works" class="m-pane">
+      <div class="m-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+          <div>
+            <div class="m-sec-title">Канал @dnevnikiilentyaia</div>
+            <div class="m-sec-sub" style="margin-bottom:0">Последние посты DENISIO STUDIO</div>
+          </div>
+          <a href="https://t.me/dnevnikiilentyaia" target="_blank" class="m-btn-bord" style="text-decoration:none">Канал ↗</a>
+        </div>
+        <div id="mTgPosts"></div>
+      </div>
+
+      <div class="m-card">
+        <div class="m-sec-title">Комментарии Telegram (@dnevnikiilentyaia)</div>
+        <div class="m-sec-sub">Живые вопросы под постами канала</div>
+        <div id="mTgComments"></div>
+      </div>
+
+      <div class="m-card">
+        <div class="m-sec-title">Комментарии Instagram</div>
+        <div class="m-sec-sub">Вопросы, отклики и опечатки кодовых слов</div>
+        <div id="mIgComments"></div>
+      </div>
+
+      <div class="m-card">
+        <div class="m-sec-title">Автоворонки ChatPlace</div>
+        <div class="m-sec-sub">Живые лиды и конверсии</div>
+        <div id="mFunnelsList"></div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="b-tab active" data-tab="today" onclick="mTab('today', this)">Сегодня</button>
+    <button class="b-tab" data-tab="planning" onclick="mTab('planning', this)">Планинг</button>
+    <button class="b-tab" data-tab="week" onclick="mTab('week', this)">Неделя</button>
+    <button class="b-tab" data-tab="hooks" onclick="mTab('hooks', this)">Хуки</button>
+    <button class="b-tab" data-tab="works" onclick="mTab('works', this)" id="mWorksTabBtn">В работе</button>
+  </nav>
+
+  <script>
+    const DATA = {"updatedAt": "17.12.2026 · 20:33", "profile": {"brandName": "Denis AI", "igHandle": "@ВАШ_НИК_IG", "tgHandle": "@ВАШ_КАНАЛ_TG", "followers": 1, "followersDelta": "+1 (свежий старт @denisio_ai)", "totalViews": 308, "totalLeads": 5, "totalConversions": 0, "overallConvRate": 0.0, "readyPackages": 0, "goalFollowers": 30000, "viewsDelta": "0 осн. + 0 пробные", "name": "DENISIO STUDIO", "handle": "@denisio_ai", "tgChannel": "@dnevnikiilentyaia", "goalText": "Цель 30 дней: 5 000 – 10 000 подписчиков", "goalMax": 10000}, "reels": [], "trialReels": [], "automations": [{"id": "01a265bf-12a3-7223-b8b0-c2828b7b85a9", "keyword": "ЁЛКА", "name": "Воронка: ЁЛКА → @Denisio_ai_bot?start=elka", "status": "Active", "clients": 1, "conversions": 0, "rate": 0.0, "lastRun": "2026-12-12 16:37", "guide": ""}, {"id": "01a265be-f826-73e5-bd07-cfcc3274e5ce", "keyword": "ТРИО", "name": "Воронка: ТРИО → @Denisio_ai_bot?start=trio", "status": "Active", "clients": 1, "conversions": 0, "rate": 0.0, "lastRun": "2026-12-11 16:23", "guide": ""}, {"id": "01a265be-4964-729b-b380-1f59bc5ab9b3", "keyword": "КИНО", "name": "Воронка: КИНО → @Denisio_ai_bot?start=kino", "status": "Active", "clients": 1, "conversions": 0, "rate": 0.0, "lastRun": "2026-12-12 16:56", "guide": ""}, {"id": "01a265bd-db85-718d-9348-97b87434ef80", "keyword": "КРИТИК", "name": "Воронка: КРИТИК → @Denisio_ai_bot?start=kritik", "status": "Active", "clients": 1, "conversions": 0, "rate": 0.0, "lastRun": "2026-12-11 16:24", "guide": ""}, {"id": "01a2659c-efd5-720b-be72-ba7acbd89eb7", "keyword": "СТАРТ", "name": "Воронка: Кодовое слово (СТАРТ / АГЕНТ) → ТГ-бот @Denisio_ai_bot", "status": "Active", "clients": 1, "conversions": 0, "rate": 0.0, "lastRun": "2026-12-11 16:07", "guide": ""}, {"id": "01a2660d-2d23-738d-9df5-e39a9a60819f", "keyword": "ТОК", "name": "Воронка: ТОК → @Denisio_ai_bot?start=tok", "status": "Active", "clients": 0, "conversions": 0, "rate": 0.0, "lastRun": "", "guide": ""}, {"id": "01a265bf-0ca0-72f3-a2b6-a1fce7779634", "keyword": "ИТОГИ", "name": "Воронка: ИТОГИ → @Denisio_ai_bot?start=itogi", "status": "Active", "clients": 0, "conversions": 0, "rate": 0.0, "lastRun": "", "guide": ""}, {"id": "01a265bf-08a8-704a-b26c-df7b798c193a", "keyword": "ФИЛЬТР", "name": "Воронка: ФИЛЬТР → @Denisio_ai_bot?start=filtr", "status": "Active", "clients": 0, "conversions": 0, "rate": 0.0, "lastRun": "", "guide": ""}, {"id": "01a265bf-038b-726e-8061-f0eedca41a2d", "keyword": "ПАМЯТЬ", "name": "Воронка: ПАМЯТЬ → @Denisio_ai_bot?start=pamyat", "status": "Active", "clients": 0, "conversions": 0, "rate": 0.0, "lastRun": "", "guide": ""}, {"id": "01a265be-fda1-73b1-8950-0f844bea036c", "keyword": "СКИЛЛ", "name": "Воронка: СКИЛЛ → @Denisio_ai_bot?start=skill", "status": "Active", "clients": 0, "conversions": 0, "rate": 0.0, "lastRun": "", "guide": ""}, {"id": "01a265be-f3af-7278-bed4-6422c1132dc4", "keyword": "КЛУБ", "name": "Воронка: КЛУБ → @Denisio_ai_bot?start=klub", "status": "Active", "clients": 0, "conversions": 0, "rate": 0.0, "lastRun": "", "guide": ""}, {"id": "01a265be-4de8-70fd-b3f0-e21e849ba56b", "keyword": "СМЕТА", "name": "Воронка: СМЕТА → @Denisio_ai_bot?start=smeta", "status": "Active", "clients": 0, "conversions": 0, "rate": 0.0, "lastRun": "", "guide": ""}, {"id": "01a265be-428e-7179-b599-d3049524df82", "keyword": "ЦИФРА", "name": "Воронка: ЦИФРА → @Denisio_ai_bot?start=cifra", "status": "Active", "clients": 0, "conversions": 0, "rate": 0.0, "lastRun": "", "guide": ""}, {"id": "01a265be-39fe-703c-9d3e-e88f91b221ad", "keyword": "СИСТЕМА", "name": "Воронка: СИСТЕМА → @Denisio_ai_bot?start=sistema", "status": "Active", "clients": 0, "conversions": 0, "rate": 0.0, "lastRun": "", "guide": ""}, {"id": "01a265be-3358-72e9-a043-5de7984b9fbf", "keyword": "ТЗ", "name": "Воронка: ТЗ → @Denisio_ai_bot?start=tz", "status": "Active", "clients": 0, "conversions": 0, "rate": 0.0, "lastRun": "", "guide": ""}, {"id": "01a265be-2cae-7380-9a35-198f78110bb5", "keyword": "ШТАБ", "name": "Воронка: ШТАБ → @Denisio_ai_bot?start=shtab", "status": "Active", "clients": 0, "conversions": 0, "rate": 0.0, "lastRun": "", "guide": ""}], "tgPosts": [], "weekPlan": [], "ideaVault": [], "quickLinks": [], "competitorHits": [], "materialsLibrary": [], "planningLeftPublish": [], "planningRightPrep": [], "readinessPackages": [], "hooksLibrary": [], "audienceComments": {"telegram": [], "instagram": []}};
+    window.OFFICE_TASKS = [];
+
+    const WK_KEY = 'stasha_mob_week_v2';
+    const PUB_KEY = 'stasha_mob_pub_v2';
+    const PRP_KEY = 'stasha_mob_prp_v2';
+    const HK_KEY = 'stasha_mob_custom_hooks_v1';
+
+    function fmt(n) { return Number(n || 0).toLocaleString('ru-RU'); }
+    function toast(msg) {
+      const t = document.getElementById('mToast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 2000);
+    }
+    function copyText(txt, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      toast(label || 'Скопировано!');
+    }
+
+    window.mTab = function(id, btn) {
+      document.querySelectorAll('.b-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+      document.querySelectorAll('.m-pane').forEach(p => p.classList.toggle('active', p.id === 'mp-' + id));
+      try { history.replaceState(null, '', '#' + id); } catch(e) {}
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    function getWk() {
+      try { const s = localStorage.getItem(WK_KEY); if (s) return JSON.parse(s); } catch(e) {}
+      return JSON.parse(JSON.stringify(DATA.weekPlan || []));
+    }
+    function saveWk(w) {
+      localStorage.setItem(WK_KEY, JSON.stringify(w));
+      renderToday();
+      renderWeek();
+    }
+
+    window.toggleMobSlot = function(dIdx, sIdx) {
+      const w = getWk();
+      const cur = (w[dIdx].slots[sIdx].status || '').toLowerCase();
+      w[dIdx].slots[sIdx].status = cur.includes('вылож') ? 'Готово' : 'Выложено';
+      saveWk(w);
+      toast(w[dIdx].slots[sIdx].status === 'Выложено' ? 'Отмечено: ✓ Выложено!' : 'Возвращено в Готово');
+    };
+
+    function renderTop() {
+      const h = new Date().getHours();
+      const g = h < 12 ? 'ДОБРОЕ УТРО,' : (h >= 18 ? 'ДОБРЫЙ ВЕЧЕР,' : 'ДОБРЫЙ ДЕНЬ,');
+      document.getElementById('mGreet').innerHTML = g + ' <span>СТАША</span>';
+      document.getElementById('mUpd').textContent = (DATA.updatedAt || '');
+      const p = DATA.profile || {};
+      document.getElementById('mHeroSub').innerHTML =
+        `За 6 дней с нуля: <strong>${fmt(p.followers)} подписчиков</strong>, <strong>${fmt(p.totalViews)} просмотров</strong> и <strong>${fmt(p.totalLeads)} лид</strong> в воронках ChatPlace.`;
+      document.getElementById('mKpis').innerHTML = `
+        <div class="m-kpi acc"><div class="m-kpi-lbl">Просмотры</div><div class="m-kpi-val">${fmt(p.totalViews)}</div><div class="m-kpi-dlt">${p.viewsDelta || ''}</div></div>
+        <div class="m-kpi"><div class="m-kpi-lbl">Подписчики</div><div class="m-kpi-val">${fmt(p.followers)}</div><div class="m-kpi-dlt">+${fmt(p.followers)} за 6 дней с 0</div></div>
+        <div class="m-kpi"><div class="m-kpi-lbl">Лиды ChatPlace</div><div class="m-kpi-val">${fmt(p.totalLeads)}</div><div class="m-kpi-dlt">${fmt(p.totalConversions)} кликов (${p.overallConvRate}%)</div></div>
+        <div class="m-kpi"><div class="m-kpi-lbl">Пакеты 6 / 6</div><div class="m-kpi-val">${p.readyPackages} шт.</div><div class="m-kpi-dlt">Все 6 звеньев + SEO</div></div>
+      `;
+    }
+
+    function renderToday() {
+      const w = getWk();
+      let dIdx = w.findIndex(d => d.isToday);
+      if (dIdx < 0) dIdx = 0;
+      const day = w[dIdx] || { slots: [] };
+      document.getElementById('mTodaySlots').innerHTML = day.slots.map((s, sIdx) => {
+        const posted = (s.status || '').toLowerCase().includes('вылож');
+        return `
+          <div class="m-slot">
+            <div style="min-width:0">
+              <div style="font-size:10px;font-weight:800;color:var(--bordeaux)">${s.time} · ${s.type} ${s.keyword ? '· ' + s.keyword : ''}</div>
+              <div style="font-size:12.5px;font-weight:700;margin-top:2px;${posted ? 'text-decoration:line-through;color:var(--soft)' : ''}">${s.title}</div>
+            </div>
+            <button class="m-slot-btn ${posted ? 'posted' : 'ready'}" onclick="toggleMobSlot(${dIdx}, ${sIdx})">
+              ${posted ? '✓ Выложено' : s.status}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderMedia() {
+      document.getElementById('mMainReels').innerHTML = (DATA.reels || []).map((r, i) => `
+        <a class="m-reel" href="${r.url}" target="_blank">
+          <div class="m-reel-img">
+            ${r.mobCover ? `<img src="${r.mobCover}" alt="" />` : ''}
+            <div class="m-reel-ov">
+              <div class="m-reel-v">#0${i+1} · ${fmt(r.views)}</div>
+              <div class="m-reel-s">${r.saves ? fmt(r.saves) + ' сохр.' : fmt(r.comments) + ' комм.'}</div>
+            </div>
+          </div>
+        </a>
+      `).join('');
+
+      document.getElementById('mTrialReels').innerHTML = (DATA.trialReels || []).map((t, i) => `
+        <a class="m-slot" href="${t.url}" target="_blank" style="text-decoration:none;color:inherit">
+          <div style="min-width:0">
+            <div style="font-size:10px;font-weight:800;color:var(--bordeaux)">#0${i+1} TRIAL · ${t.date}</div>
+            <div style="font-size:12.5px;font-weight:700;margin:2px 0">${fmt(t.views)} просм. · ${fmt(t.saves)} сохр. · ${fmt(t.shares)} реп.</div>
+            <div style="font-size:11px;color:var(--ok);font-weight:600">${t.verdict}</div>
+          </div>
+        </a>
+      `).join('');
+
+      document.getElementById('mCompReels').innerHTML = (DATA.competitorHits || []).slice(0, 10).map(c => `
+        <a class="m-reel" href="${c.url}" target="_blank">
+          <div class="m-reel-img">
+            ${c.mobCover ? `<img src="${c.mobCover}" alt="" />` : ''}
+            <div class="m-reel-ov">
+              <div class="m-reel-v">@${c.username.slice(0,11)}</div>
+              <div class="m-reel-s">${fmt(c.views)} просм.</div>
+            </div>
+          </div>
+        </a>
+      `).join('');
+
+      document.getElementById('mQuickLinks').innerHTML = (DATA.quickLinks || []).filter(l => l.url.startsWith('http')).map(l => `
+        <a class="m-slot" href="${l.url}" target="_blank" style="text-decoration:none;color:inherit">
+          <div style="min-width:0">
+            <div style="font-size:12.5px;font-weight:700">${l.title}</div>
+            <div style="font-size:11px;color:var(--soft)">${l.sub}</div>
+          </div>
+          <span style="color:var(--bordeaux);font-weight:800;flex-shrink:0">→</span>
+        </a>
+      `).join('');
+
+      const tasks = (window.OFFICE_TASKS || []).slice(0, 12);
+      document.getElementById('mPolinaLog').innerHTML = tasks.map(t => `
+        <div style="padding:8px 10px;background:var(--paper);border:1px solid var(--line);border-radius:11px;margin-bottom:6px;font-size:11.5px">
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--bordeaux);font-weight:700;margin-bottom:2px">
+            <span>✦ ${t.who}</span><span>${t.date}</span>
+          </div>
+          <div style="color:var(--muted);line-height:1.35">${t.text}</div>
+        </div>
+      `).join('');
+    }
+
+    function getChecks(key, fb) {
+      try { const s = localStorage.getItem(key); if (s) return JSON.parse(s); } catch(e) {}
+      return JSON.parse(JSON.stringify(fb || []));
+    }
+    window.togCheck = function(kind, idx) {
+      const key = kind === 'pub' ? PUB_KEY : PRP_KEY;
+      const fb = kind === 'pub' ? DATA.planningLeftPublish : DATA.planningRightPrep;
+      const list = getChecks(key, fb);
+      list[idx].done = !list[idx].done;
+      localStorage.setItem(key, JSON.stringify(list));
+      renderPlanning();
+    };
+
+    function renderPlanning() {
+      const pub = getChecks(PUB_KEY, DATA.planningLeftPublish);
+      const prp = getChecks(PRP_KEY, DATA.planningRightPrep);
+      document.getElementById('mPubList').innerHTML = pub.map((x, i) => `
+        <div class="m-slot" onclick="togCheck('pub', ${i})" style="cursor:pointer">
+          <span style="font-size:12px;font-weight:600;${x.done ? 'text-decoration:line-through;color:var(--soft)' : ''}">${x.done ? '✓ ' : '○ '}${x.text}</span>
+        </div>
+      `).join('');
+      document.getElementById('mPrepList').innerHTML = prp.map((x, i) => `
+        <div class="m-slot" onclick="togCheck('prp', ${i})" style="cursor:pointer">
+          <span style="font-size:12px;font-weight:600;${x.done ? 'text-decoration:line-through;color:var(--soft)' : ''}">${x.done ? '✓ ' : '○ '}${x.text}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('mPackages').innerHTML = (DATA.readinessPackages || []).map((p, idx) => `
+        <div class="m-pkg ${p.complete ? 'comp' : ''}">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
+            <div style="font-size:12.5px;font-weight:700">${p.title}</div>
+            <span style="font-size:10px;font-weight:800;color:var(--bordeaux);white-space:nowrap">${p.keyword}</span>
+          </div>
+          <div style="font-size:11px;color:var(--ok);font-weight:700;margin:5px 0">${p.badge}</div>
+          ${(p.missing || []).length ? `<div style="font-size:11px;color:var(--bordeaux);font-weight:700;margin-bottom:6px">● Не хватает: ${p.missing.join(', ')}</div>` : ''}
+          <div class="m-yl-box">
+            <div style="font-size:9px;font-weight:800;text-transform:uppercase;color:#7A5A24;margin-bottom:3px">✦ 6-е звено · Слова на видео за жёлтую линию:</div>
+            <div style="font-size:11px;line-height:1.38;word-break:break-word" id="myl_${idx}">${p.yellowLineKeywords || ''}</div>
+            <button class="m-btn-gold" onclick="copyText(document.getElementById('myl_${idx}').textContent, 'SEO-слова за жёлтую линию скопированы!')">Скопировать слова за жёлтую линию</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderWeek() {
+      const w = getWk();
+      document.getElementById('mWeekList').innerHTML = w.map((d, dIdx) => `
+        <div style="margin-bottom:14px">
+          <div style="font-family:'Unbounded',sans-serif;font-size:11px;font-weight:800;color:var(--bordeaux-deep);margin-bottom:6px">${d.day} · ${d.date} ${d.isToday ? '✦ СЕГОДНЯ' : ''}</div>
+          ${d.slots.map((s, sIdx) => {
+            const posted = (s.status || '').toLowerCase().includes('вылож');
+            return `
+              <div class="m-slot">
+                <div style="min-width:0">
+                  <div style="font-size:9.5px;font-weight:800;color:var(--bordeaux)">${s.time} · ${s.type} ${s.keyword ? '· ' + s.keyword : ''}</div>
+                  <div style="font-size:12px;font-weight:600;${posted ? 'text-decoration:line-through;color:var(--soft)' : ''}">${s.title}</div>
+                </div>
+                <button class="m-slot-btn ${posted ? 'posted' : 'ready'}" onclick="toggleMobSlot(${dIdx}, ${sIdx})">${posted ? '✓ Выложено' : s.status}</button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `).join('');
+    }
+
+    function getCustomHooks() {
+      try { const s = localStorage.getItem(HK_KEY); if (s) return JSON.parse(s); } catch(e) {}
+      return [];
+    }
+    window.addMobHook = function() {
+      const author = document.getElementById('mhAuthor').value.trim() || '@denisio_ai';
+      const hook = document.getElementById('mhHook').value.trim();
+      const loop = document.getElementById('mhLoop').value.trim();
+      const formula = document.getElementById('mhFormula').value.trim();
+      if (!hook) { toast('Введите хук первых 2 секунд'); return; }
+      const list = getCustomHooks();
+      list.unshift({ category: 'Мои находки', author, views: 'Добавлено с iPhone', hook, loop: loop || '-', formula: formula || hook });
+      localStorage.setItem(HK_KEY, JSON.stringify(list));
+      document.getElementById('mhHook').value = '';
+      document.getElementById('mhLoop').value = '';
+      document.getElementById('mhFormula').value = '';
+      document.getElementById('mHookForm').style.display = 'none';
+      renderHooks();
+      toast('Хук сохранён в библиотеку!');
+    };
+
+    function renderHooks() {
+      const all = [...getCustomHooks(), ...(DATA.hooksLibrary || [])];
+      document.getElementById('mHooksList').innerHTML = all.map((h, i) => `
+        <div class="m-pkg comp">
+          <div style="font-size:9.5px;font-weight:800;color:var(--bordeaux);text-transform:uppercase">✦ ${h.category} · ${h.author}</div>
+          <div style="font-size:11px;color:var(--ok);font-weight:700;margin:2px 0 6px">${h.views}</div>
+          <div style="font-size:12px;font-weight:700;margin-bottom:6px">Хук: ${h.hook}</div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:6px"><strong>Петля:</strong> ${h.loop}</div>
+          <div style="font-size:11px;background:rgba(176,142,87,0.12);padding:8px;border-radius:9px"><strong>Формула:</strong> <span id="mhf_${i}">${h.formula}</span></div>
+          <button class="m-btn-gold" onclick="copyText(document.getElementById('mhf_${i}').textContent, 'Формула хука скопирована!')">Скопировать формулу</button>
+        </div>
+      `).join('');
+    }
+
+    function renderGuides() {
+      document.getElementById('mGuidesList').innerHTML = (DATA.materialsLibrary || []).map((g) => {
+        const pub = g.publicUrl && g.publicUrl.startsWith('http') ? g.publicUrl : '';
+        return `
+          <div class="m-pkg comp">
+            ${g.mobThumb ? `<img class="m-guide-thumb" src="${g.mobThumb}" alt="" />` : ''}
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+              <strong style="font-size:12.5px">${g.title}</strong>
+              <span style="font-size:10px;font-weight:800;color:var(--bordeaux);flex-shrink:0">${g.keyword}</span>
+            </div>
+            <div style="font-size:11px;color:var(--muted);margin:5px 0">${g.inside}</div>
+            ${pub ? `<div style="display:flex;gap:8px;margin-top:8px">
+              <a href="${pub}" target="_blank" class="m-btn-bord" style="text-decoration:none;flex:1;text-align:center">Открыть</a>
+              <button class="m-btn-bord" style="background:var(--brass);color:var(--bordeaux-deep);flex:1" onclick="copyText('${pub}', 'Ссылка скопирована!')">Ссылка</button>
+            </div>` : '<div style="font-size:11px;color:var(--soft)">Локальный материал в папке DENISIO</div>'}
+          </div>
+        `;
+      }).join('');
+    }
+
+    const M_ANS_KEY = 'stasha_mob_answered_comments_v1';
+    function getMobAns() {
+      try { const s = localStorage.getItem(M_ANS_KEY); if (s) return JSON.parse(s); } catch(e) {}
+      return {};
+    }
+    window.togMobComment = function(id) {
+      const m = getMobAns();
+      m[id] = !m[id];
+      localStorage.setItem(M_ANS_KEY, JSON.stringify(m));
+      renderWorksAndComments();
+    };
+
+    function mobCommentCard(c, done) {
+      const act = c.platform === 'telegram' ? 'Ответить в TG ↗' : 'Открыть в IG ↗';
+      return `
+        <div class="m-pkg ${done ? 'comp' : ''}" style="${done ? 'opacity:0.6' : (c.isTypo ? 'border-left-color:var(--brass);background:rgba(176,142,87,0.09)' : '')}">
+          <div style="display:flex;justify-content:space-between;gap:6px;align-items:center;font-size:10.5px">
+            <strong>${c.author}</strong>
+            <span style="color:var(--bordeaux);font-weight:800">${c.kind || ''} · ${c.date || ''}</span>
+          </div>
+          <div style="font-size:12.5px;font-weight:600;margin:6px 0;line-height:1.4">«${c.text}»</div>
+          <div style="font-size:10.5px;color:var(--soft);margin-bottom:8px">✦ ${c.context || ''}</div>
+          <div style="display:flex;gap:7px">
+            <a href="${c.url}" target="_blank" class="m-btn-bord" style="text-decoration:none;flex:1;text-align:center">${act}</a>
+            <button class="m-btn-bord" style="flex:1;background:${done ? 'var(--ok)' : 'var(--ok-bg)'};color:${done ? '#F5EFE4' : 'var(--ok)'}" onclick="togMobComment('${c.id}')">${done ? '✓ Отвечено' : 'Отметить ✓'}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWorksAndComments() {
+      document.getElementById('mTgPosts').innerHTML = (DATA.tgPosts || []).slice(0, 4).map(p => `
+        <a class="m-slot" href="${p.link}" target="_blank" style="text-decoration:none;color:inherit;display:block">
+          <div style="font-size:10px;color:var(--bordeaux);font-weight:700">✦ ${p.date}</div>
+          <div style="font-size:12.5px;font-weight:700;margin:2px 0">${p.title}</div>
+          <div style="font-size:11px;color:var(--muted)">${(p.preview || '').slice(0, 110)}...</div>
+        </a>
+      `).join('');
+
+      const ac = DATA.audienceComments || { telegram: [], instagram: [] };
+      const ans = getMobAns();
+      const tg = (ac.telegram || []).map(c => ({ ...c, _d: !!(c.answered || ans[c.id]) }));
+      const ig = (ac.instagram || []).map(c => ({ ...c, _d: !!(c.answered || ans[c.id]) }));
+      const pend = tg.filter(x => !x._d).length + ig.filter(x => !x._d).length;
+      const btn = document.getElementById('mWorksTabBtn');
+      if (btn) btn.textContent = pend > 0 ? `В работе (${pend})` : 'В работе';
+
+      document.getElementById('mTgComments').innerHTML = tg.length
+        ? tg.map(c => mobCommentCard(c, c._d)).join('')
+        : '<div style="font-size:11.5px;color:var(--soft)">Новых комментариев пока нет</div>';
+      document.getElementById('mIgComments').innerHTML = ig.length
+        ? ig.map(c => mobCommentCard(c, c._d)).join('')
+        : '<div style="font-size:11.5px;color:var(--soft)">Нестандартных комментариев пока нет</div>';
+
+      document.getElementById('mFunnelsList').innerHTML = (DATA.automations || []).map(a => `
+        <div class="m-slot">
+          <div>
+            <div style="font-size:11.5px;font-weight:800;color:var(--bordeaux)">${a.keyword}</div>
+            <div style="font-size:11px;color:var(--soft)">${a.rate}% конверсия</div>
+          </div>
+          <div style="text-align:right;font-size:12px;font-weight:700">${fmt(a.clients)} лидов · ${fmt(a.conversions)} кликов</div>
+        </div>
+      `).join('');
+    }
+
+    renderTop();
+    renderToday();
+    renderMedia();
+    renderPlanning();
+    renderWeek();
+    renderHooks();
+    renderGuides();
+    renderWorksAndComments();
+
+    const initHash = (location.hash || '').replace('#', '');
+    if (['today', 'planning', 'week', 'hooks', 'works'].includes(initHash)) {
+      window.mTab(initHash);
+    }
+  </script>
+</body>
+</html>
