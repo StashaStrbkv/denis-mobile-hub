@@ -323,7 +323,7 @@
         <span>✦ DENISIO STUDIO</span>
         <span id="mUpd">LIVE</span>
       </div>
-      <div class="m-greet" id="mGreet">ДОБРОЕ УТРО, <span>СТАША</span></div>
+      <div class="m-greet" id="mGreet">ДОБРОЕ УТРО, <span>ДЕНИС</span></div>
       <div class="m-sub" id="mHeroSub"></div>
       <div class="m-sync-badge">✦ Автообновление 3 раза в день: 09:30 · 15:00 · 21:00</div>
     </header>
@@ -525,7 +525,7 @@
     function renderTop() {
       const h = new Date().getHours();
       const g = h < 12 ? 'ДОБРОЕ УТРО,' : (h >= 18 ? 'ДОБРЫЙ ВЕЧЕР,' : 'ДОБРЫЙ ДЕНЬ,');
-      document.getElementById('mGreet').innerHTML = g + ' <span>СТАША</span>';
+      document.getElementById('mGreet').innerHTML = g + ' <span>ДЕНИС</span>';
       document.getElementById('mUpd').textContent = (DATA.updatedAt || '');
       const p = DATA.profile || {};
       document.getElementById('mHeroSub').innerHTML =
